@@ -3,28 +3,22 @@ const express = require("express");
 const app = express();
 
 
-app.get("/user" , 
-    [(req , res , next) => {
-        // res.send("fist response")
-        next();
-    },
-    (req , res , next) =>{
-        // res.send("2nd response");
-        next();
-    },
-    (req , res , next) => {
-        console.log("3rd response is being printed")
-        res.send("3rd response");
-        // next();
-    }]
-)
+app.use("/admin" , (req , res , next) => {
+    console.log("adimin is being authorized");
+    const token = "xy";
+    const isAdimnAutherized = token === "xyz";
+    if(!isAdimnAutherized) {
+        res.status(401).send("unauthorized user");
+    } else {
 
-app.post("/user/" , (req , res)=> {
-    res.send("the user has been successfully registered");
+        next();
+    }
 })
-
-app.delete("/user" , (req , res) => {
-    res.send("the user has beeb successfully deleted");
+app.get("/admin/getalldata" , (req , res) => {
+    res.send("got all the data of the users ");
+})
+app.delete("/admin/deleteUser" , (req , res) => {
+    res.send("deleted all users");
 })
 
 app.listen(7777 , () => {
