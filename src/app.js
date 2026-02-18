@@ -2,18 +2,10 @@ const express = require("express");
 
 const app = express();
 
+const { adminAuth } = require("./middleware/auth");
 
-app.use("/admin" , (req , res , next) => {
-    console.log("adimin is being authorized");
-    const token = "xy";
-    const isAdimnAutherized = token === "xyz";
-    if(!isAdimnAutherized) {
-        res.status(401).send("unauthorized user");
-    } else {
+app.use("/admin" , adminAuth);
 
-        next();
-    }
-})
 app.get("/admin/getalldata" , (req , res) => {
     res.send("got all the data of the users ");
 })
