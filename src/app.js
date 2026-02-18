@@ -2,20 +2,22 @@ const express = require("express");
 
 const app = express();
 
-// request handler
 
-// app.get("/user/:userid/:age" , (req , res) => {
-//     console.log(req.params);
-//     res.send({ name: "prashant shekhar" , age: "21"});
-// })
-
-// app.use("/home" , (req , res)=>{
-//     res.send("this is home page");
-// })
-app.get("/user" , (req , res) => {
-    console.log(req.query);
-    res.send({ name: "prashant shekhar" , age: "21"});
-})
+app.get("/user" , 
+    [(req , res , next) => {
+        // res.send("fist response")
+        next();
+    },
+    (req , res , next) =>{
+        // res.send("2nd response");
+        next();
+    },
+    (req , res , next) => {
+        console.log("3rd response is being printed")
+        res.send("3rd response");
+        // next();
+    }]
+)
 
 app.post("/user/" , (req , res)=> {
     res.send("the user has been successfully registered");
