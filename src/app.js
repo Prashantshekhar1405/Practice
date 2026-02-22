@@ -5,9 +5,8 @@ const app = express();
 
 app.use(express.json());
 
-
 app.post("/signup", async (req, res) => {
-    // console.log(req.body);
+  // console.log(req.body);
   const user = new User(req.body);
   try {
     await user.save();
@@ -16,6 +15,61 @@ app.post("/signup", async (req, res) => {
     res.status(400).send("error saving the user:" + err.message);
   }
 });
+// get all users
+app.get("/alluser", async (req, res) => {
+  try {
+    const user = await User.find({});
+    console.log(user);
+    res.send("user got successfully");
+  } catch (err) {
+    res.status(404).send("user not found" + err.message);
+  }
+});
+// get single user by email
+app.get("/user" , async (req , res) => {
+  const emailId = req.body.email;
+  try {
+    const user = await User.find({email : emailId});
+    console.log(user);
+    res.send("user found");
+  } catch(err) {
+    res.status(400).send("something went wrong " + err.message);
+  }
+})
+// get single usesr by id
+app.get("/userbyid" , async (req , res) => {
+  const id = req.body._id;
+  try {
+    const user = await User.findById(id);
+    console.log(user);
+    res.send("user found");
+  } catch(err) {
+    res.status(404).send("user not found " + err.message);
+  }
+})
+// delete user by id
+app.delete("/user" , async (req , res) => {
+  const userId = req.body._id;
+  try {
+    await User.findByIdAndDelete({_id : userId});
+    res.send("user deleted successfully");
+  } catch(err) {
+    res.status(400).send("something went wrong " + err.message);
+  }
+})
+
+// update user by id 
+
+app.patch("/user" , async (req , res) => {
+  const userId = req.body._id;
+  const data = req.body;
+  try {
+    await User.findByIdAndUpdate(userId , data);
+    res.send("user updated successfully");
+  } catch(err) {
+    res.status(400).send("something went wrong " + err.message);
+  }
+})
 
 connectDB()
   .then(() => {
