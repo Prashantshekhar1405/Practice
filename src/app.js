@@ -64,7 +64,10 @@ app.patch("/user" , async (req , res) => {
   const userId = req.body._id;
   const data = req.body;
   try {
-    await User.findByIdAndUpdate(userId , data);
+    await User.findByIdAndUpdate(userId , data , {
+      runValidators : true , // by adding this , the validator function will also run when the user data is being updated 
+      returnDocument : "after"
+    });
     res.send("user updated successfully");
   } catch(err) {
     res.status(400).send("something went wrong " + err.message);
