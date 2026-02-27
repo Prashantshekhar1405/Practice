@@ -2,19 +2,55 @@ const express = require("express");
 const connectDB = require("./config/database");
 const User = require("./models/user");
 const app = express();
+const { validatesignupdata } = require("./utils/validator");
+const bcrypt = require("bcrypt");
 
 app.use(express.json());
 
 app.post("/signup", async (req, res) => {
   // console.log(req.body);
-  const user = new User(req.body);
+  
   try {
+    const {firstName , lastName , email , password} = req.body;
+    validatesignupdata(req.body);
+
+    const passwordhash = await bcrypt.hash(password , 10);
+
+    const user = new User({
+      firstName ,
+      lastName , 
+      email , 
+      password : passwordhash
+    });
+
     await user.save();
     res.send("user added successfully");
   } catch (err) {
     res.status(400).send("error saving the user:" + err.message);
   }
 });
+
+app.post("/login" , async (req , res) =>{
+  try {
+    const {email , password} = req.body;
+
+    const user = await User.findOne({email : email});
+    if(!user) {
+      throw new Error("invaid credentials");
+    }
+    
+    const ispasswordvalid = await bcrypt.compare(password , user.password);
+
+    if(ispasswordvalid) {
+      res.send("user loged in successfully");
+    } else {
+      throw new Error("invalid password");
+    }
+  }
+  catch(err) {
+    res.status(400).send("login failed " + err.message);
+  }
+})
 // get all users
 app.get("/alluser", async (req, res) => {
   try {
