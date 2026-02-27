@@ -1,4 +1,5 @@
 const mongoose = require("mongoose");
+const validator = require("validator");
 
 const UserSchema = new mongoose.Schema(
   {
@@ -6,7 +7,7 @@ const UserSchema = new mongoose.Schema(
       type: String,
       required: true,
       minLength: 3,
-      maxLenth: 15,
+      maxLength: 15,
     },
     lastName: {
       type: String,
@@ -20,12 +21,23 @@ const UserSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+      validate(value) {
+        if(!validator.isEmail(value)) {
+            throw new Error("Invalid email address" + value);
+        }
+      }
     },
     password: {
       type: String,
       required: true,
+      validate(value) {
+        if(!validator.isStrongPassword(value)) {
+            throw new Error("please use strong Password");
+        }
+      }
     },
     gender : {
+        type : String,
         // this validator function will only run when new is formed , by default , but to run it also on updates , you have to add 
         // runValidtor : true , to the api where you are requisting the user to update 
         

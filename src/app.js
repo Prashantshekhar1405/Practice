@@ -26,53 +26,63 @@ app.get("/alluser", async (req, res) => {
   }
 });
 // get single user by email
-app.get("/user" , async (req , res) => {
+app.get("/user", async (req, res) => {
   const emailId = req.body.email;
   try {
-    const user = await User.find({email : emailId});
+    const user = await User.find({ email: emailId });
     console.log(user);
     res.send("user found");
-  } catch(err) {
+  } catch (err) {
     res.status(400).send("something went wrong " + err.message);
   }
-})
+});
 // get single usesr by id
-app.get("/userbyid" , async (req , res) => {
+app.get("/userbyid", async (req, res) => {
   const id = req.body._id;
   try {
     const user = await User.findById(id);
     console.log(user);
     res.send("user found");
-  } catch(err) {
+  } catch (err) {
     res.status(404).send("user not found " + err.message);
   }
-})
+});
 // delete user by id
-app.delete("/user" , async (req , res) => {
+app.delete("/user", async (req, res) => {
   const userId = req.body._id;
   try {
-    await User.findByIdAndDelete({_id : userId});
+    await User.findByIdAndDelete({ _id: userId });
     res.send("user deleted successfully");
-  } catch(err) {
+  } catch (err) {
     res.status(400).send("something went wrong " + err.message);
   }
-})
+});
 
-// update user by id 
+// update user by id
 
-app.patch("/user" , async (req , res) => {
-  const userId = req.body._id;
+app.patch("/user/:userId", async (req, res) => {
+  const userId = req.params?.userId;
   const data = req.body;
   try {
-    await User.findByIdAndUpdate(userId , data , {
-      runValidators : true , // by adding this , the validator function will also run when the user data is being updated 
-      returnDocument : "after"
+    const ALLOWED_UPDATES = ["skills", "age", "password", "gender"];
+
+    const isupdateallowed = Object.keys(data).every((k) => {
+      ALLOWED_UPDATES.includes(k);
     });
+    if (!isupdateallowed) {
+      throw new Error("update not allowed");
+    }
+
+    await User.findByIdAndUpdate(userId, data, {
+      runValidators: true, // by adding this , the validator function will also run when the user data is being updated
+      returnDocument: "after",
+    });
+
     res.send("user updated successfully");
-  } catch(err) {
+  } catch (err) {
     res.status(400).send("something went wrong " + err.message);
   }
-})
+});
 
 connectDB()
   .then(() => {
