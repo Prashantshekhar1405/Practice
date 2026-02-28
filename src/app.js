@@ -43,10 +43,11 @@ app.post("/login" , async (req , res) =>{
       throw new Error("invaid credentials");
     }
     
-    const ispasswordvalid = await bcrypt.compare(password , user.password);
+    const ispasswordvalid = await user.validatePassword(password);
 
     if(ispasswordvalid) {
-      const token = await jwt.sign({_id : user._id} , "Secret@key1234");
+      const token = await user.getJWT();
+
       res.cookie("token" , token);
       // console.log(token);
 
@@ -73,7 +74,7 @@ app.get("/profile" ,userAuth ,  async (req , res) => {
 
 
 // get all users
-app.get("/alluser", async (req, res) => {
+app.get("/alluser",userAuth , async (req, res) => {
   try {
     const user = await User.find({});
     console.log(user);
