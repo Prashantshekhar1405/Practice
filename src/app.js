@@ -4,8 +4,12 @@ const User = require("./models/user");
 const app = express();
 const { validatesignupdata } = require("./utils/validator");
 const bcrypt = require("bcrypt");
+const cookieparser = require("cookie-parser");
+const jwt = require("jsonwebtoken");
+const { userAuth } = require("./middleware/auth");
 
 app.use(express.json());
+app.use(cookieparser());
 
 app.post("/signup", async (req, res) => {
   // console.log(req.body);
@@ -42,6 +46,10 @@ app.post("/login" , async (req , res) =>{
     const ispasswordvalid = await bcrypt.compare(password , user.password);
 
     if(ispasswordvalid) {
+      const token = await jwt.sign({_id : user._id} , "Secret@key1234");
+      res.cookie("token" , token);
+      // console.log(token);
+
       res.send("user loged in successfully");
     } else {
       throw new Error("invalid password");
@@ -51,6 +59,19 @@ app.post("/login" , async (req , res) =>{
     res.status(400).send("login failed " + err.message);
   }
 })
+
+
+app.get("/profile" ,userAuth ,  async (req , res) => {
+  try {
+    const user = req.user;
+    res.send(user);
+  }
+  catch(err) {
+    res.status(400).send("ERROR" + err.message);
+  }
+})
+
+
 // get all users
 app.get("/alluser", async (req, res) => {
   try {
