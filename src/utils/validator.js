@@ -1,4 +1,6 @@
 const validator = require("validator");
+
+
 const validatesignupdata = (req) => {
     const { firstName, lastName, email, password } = req;
     if(!firstName || !lastName) {
@@ -12,6 +14,17 @@ const validatesignupdata = (req) => {
     }
 }
 
+const validateEditProfiledata = (req) => {
+    const isallowed = ["firstName" , "lastName" , "about" , "gender"];
+
+    const isvalidoperation = Object.keys(req.body).every((key) => 
+        isallowed.includes(key)
+    );
+    return isvalidoperation;
+}
+
+
 module.exports = {
     validatesignupdata,
+    validateEditProfiledata,
 }
