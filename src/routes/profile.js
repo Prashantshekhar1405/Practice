@@ -4,7 +4,6 @@ const { validateEditProfiledata } = require("../utils/validator")
 const validator = require("validator");
 const bcrypt = require("bcrypt");
 
-
 const profileroute = express.Router();
 
 profileroute.get("/profile/visit" ,userAuth ,  async (req , res) => {

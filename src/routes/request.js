@@ -57,4 +57,38 @@ requestroute.post("/request/send/:status/:toUserid" , userAuth , async (req , re
     throw new Error("Error" + err.message);
    }
 });
+
+requestroute.post("/request/review/:status/:requestId" , userAuth , async (req , res) => {
+    try {
+        const loggedUser = req.user;
+        const { status , requestId } = req.params;
+        
+        const allowedStatus = ["accepted" , "rejected"];
+        if(!allowedStatus.includes(status)) {
+            return res.status(400).send("requested status not allowed");
+        }
+
+        const connectionRequest = await ConnectionRequest.findOne({
+            _id : requestId , 
+            toUserId : loggedUser._id,
+            status : "interested",
+        });
+
+        if(!connectionRequest) {
+            return res.status(400).json({
+                message : "connection request not found",
+            });
+        }
+        connectionRequest.status = status;
+        const data = await connectionRequest.save();
+
+        res.json({
+            message : `connection ${status} succssfully`,
+            data,
+        });
+    }
+    catch(err) {
+        res.status(400).send("connection request not accepted" + err.message);
+    }
+});
 module.exports = requestroute;

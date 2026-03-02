@@ -7,6 +7,7 @@ const app = express();
 const authRoutes = require("./routes/auth");
 const profileroute = require("./routes/profile");
 const requestroute = require("./routes/request");
+const userRouter = require("./routes/user");
 
 app.use(express.json());
 app.use(cookieparser());
@@ -14,6 +15,7 @@ app.use(cookieparser());
 app.use("/" , authRoutes);
 app.use("/" , profileroute);
 app.use("/" , requestroute);
+app.use("/" , userRouter);
 
 connectDB()
   .then(() => {
