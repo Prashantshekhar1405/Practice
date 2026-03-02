@@ -8,7 +8,7 @@ const authRoutes = express.Router();
 
 authRoutes.post("/signup", async (req, res) => {
   try {
-    const {firstName , lastName , email , password} = req.body;
+    const {firstName , lastName , email , password , gender} = req.body;
     validatesignupdata(req.body);
 
     const passwordhash = await bcrypt.hash(password , 10);
@@ -17,7 +17,8 @@ authRoutes.post("/signup", async (req, res) => {
       firstName ,
       lastName , 
       email , 
-      password : passwordhash
+      password : passwordhash ,
+      gender,
     });
 
     await user.save();
