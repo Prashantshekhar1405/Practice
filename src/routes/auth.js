@@ -45,7 +45,7 @@ authRoutes.post("/login" , async (req , res) =>{
       res.cookie("token" , token);
       // console.log(token);
 
-      res.send("user loged in successfully");
+      res.send(user);
     } else {
       throw new Error("invalid password");
     }

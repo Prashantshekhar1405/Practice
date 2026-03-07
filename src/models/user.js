@@ -53,6 +53,10 @@ const UserSchema = new mongoose.Schema(
       type: String,
       default: "this is the about section of the person ",
     },
+    photourl : {
+      type : String,
+      default : "https://documents.iplt20.com/ipl/IPLHeadshot2025/2.png",
+    },
   },
   {
     timestamps: true,

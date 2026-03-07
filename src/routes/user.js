@@ -82,7 +82,7 @@ userRouter.get("/user/feed", userAuth, async (req, res) => {
         { _id: { $ne: loggedUser._id } },
       ],
     })
-      .select("firstName lastName age gender about")
+      .select("firstName lastName photourl gender about")
       .skip(skip)
       .limit(limit);
 
