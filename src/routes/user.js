@@ -13,7 +13,7 @@ userRouter.get("/user/requests/received", userAuth, async (req, res) => {
     const connectionRequest = await ConnectionRequest.find({
       toUserId: loggedUser._id,
       status: "interested",
-    }).populate("fromUserId", "firstName lastName age gender about");
+    }).populate("fromUserId", "firstName lastName age gender about photourl");
 
     res.json({
       message: "Data fetched successully",
@@ -35,8 +35,8 @@ userRouter.get("/user/connections", userAuth, async (req, res) => {
         { fromUserId: loggedUser._id, status: "accepted" },
       ],
     })
-      .populate("fromUserId", "firstName lastName age gender about")
-      .populate("toUserId", "firstName lastName age gender about");
+      .populate("fromUserId", "firstName lastName age gender about photourl")
+      .populate("toUserId", "firstName lastName age gender about photourl");
 
     const data = connectionRequest.map((row) => {
       if (row.fromUserId._id.toString() === loggedUser._id.toString()) {

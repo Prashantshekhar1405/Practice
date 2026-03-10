@@ -15,7 +15,7 @@ const validatesignupdata = (req) => {
 }
 
 const validateEditProfiledata = (req) => {
-    const isallowed = ["firstName" , "lastName" , "about" , "gender"];
+    const isallowed = ["firstName" , "lastName" , "about" , "gender" , "photourl"];
 
     const isvalidoperation = Object.keys(req.body).every((key) => 
         isallowed.includes(key)
