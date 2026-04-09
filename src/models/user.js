@@ -65,7 +65,7 @@ const UserSchema = new mongoose.Schema(
 
 UserSchema.methods.getJWT = async function() {
   const user = this;
-  const token = await jwt.sign({_id : user._id} , "Secret@key1234" );
+  const token = await jwt.sign({_id : user._id} , process.env.SECRECT_KEY);
   return token;
 };
 
